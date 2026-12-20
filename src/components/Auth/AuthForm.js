@@ -1,5 +1,6 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useContext } from "react";
 import classes from "./AuthForm.module.css";
+import AuthContext from "../../store/auth-context";
 
 const REACT_APP_FIREBASE_API_KEY = process.env.REACT_APP_FIREBASE_API_KEY;
 
@@ -9,6 +10,8 @@ const AuthForm = () => {
 
   const emailInputRef = useRef();
   const passwordInputRef = useRef();
+
+  const authCtx = useContext(AuthContext)
 
   const switchAuthModeHandler = () => {
     setIsLogin((prevState) => !prevState);
@@ -46,7 +49,7 @@ const AuthForm = () => {
       }
 
       if (isLogin) {
-        console.log("JWT Token:", data.idToken);
+        authCtx.login(data.idToken);
         alert("Login successful!");
       } else {
         alert("Account created successfully!");
